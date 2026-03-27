@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Romerillo | Vinos de Altura · Tarija, Bolivia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --blanco:#faf8f3;--papel:#f0ebe0;--arena:#e2d9c8;
+  --gris:#8c8479;--carbon:#1a1714;
+  --vino:#7d1f2e;--vino-l:#a83040;
+  --sage:#5c6e4d;--sage-l:#7a9068;
+  --cobre:#b86820;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--blanco);color:var(--carbon);overflow-x:hidden}
+
+/* PROGRESS */
+#bar{position:fixed;top:0;left:0;height:2.5px;background:linear-gradient(to right,var(--vino),var(--cobre));z-index:500;width:0;transition:width .1s linear}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:400;height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 4rem;background:rgba(250,248,243,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,217,200,.5);transition:box-shadow .3s}
+nav.up{box-shadow:0 2px 24px rgba(0,0,0,.07)}
+.nav-logo{display:flex;flex-direction:column;line-height:1}
+.nl-sup{font-size:.48rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);font-weight:500}
+.nl-main{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--carbon)}
+.nl-sub{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.42rem;color:var(--gris)}
+nav ul{list-style:none;display:flex;gap:2.2rem;align-items:center}
+nav ul a{text-decoration:none;color:var(--carbon);font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+nav ul a:hover{color:var(--vino)}
+.nbtn{background:var(--carbon)!important;color:var(--blanco)!important;padding:.42rem 1.1rem!important}
+.nbtn:hover{background:var(--vino)!important}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:4px}
+.menu-toggle span{width:20px;height:1.5px;background:var(--carbon);display:block}
+
+/* HERO FULL-SCREEN */
+#inicio{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.hbg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=1900&q=85&fit=crop') center/cover no-repeat;
+  transform:scale(1.06);transition:transform 7s ease-out;
+}
+.hbg.in{transform:scale(1)}
+.hov{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,8,4,.9) 0%,rgba(14,8,4,.45) 50%,rgba(14,8,4,.15) 100%)}
+.hc{position:relative;z-index:2;padding:0 6rem 6rem;max-width:860px}
+.htag{display:inline-flex;align-items:center;gap:.7rem;font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:1.8rem;opacity:0;animation:fup .9s .2s ease forwards}
+.htag::before{content:'';width:22px;height:1px;background:var(--cobre)}
+.ht{opacity:0;animation:fup 1s .4s ease forwards}
+.ht .ts{font-family:'DM Sans',sans-serif;font-size:clamp(.68rem,1vw,.85rem);font-weight:300;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.42);display:block;margin-bottom:.35rem}
+.ht .tb{font-family:'DM Serif Display',serif;font-size:clamp(3.5rem,7vw,6.5rem);line-height:.93;color:white;letter-spacing:-.01em;white-space:nowrap;display:block}
+.ht .ti{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(2.5rem,5vw,4.8rem);color:rgba(255,255,255,.7);line-height:1.1;display:block;margin-top:.12rem}
+.ht .tx{font-family:'Libre Baskerville',serif;font-style:italic;font-size:clamp(.7rem,1vw,.86rem);color:rgba(255,255,255,.38);margin-top:.8rem;display:block}
+.hrul{width:30px;height:1.5px;background:var(--cobre);margin:1.8rem 0;opacity:0;animation:fup .8s .65s ease forwards}
+.hdesc{font-size:.97rem;line-height:1.8;color:rgba(255,255,255,.5);font-weight:300;max-width:460px;opacity:0;animation:fup .9s .8s ease forwards}
+.hcta{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap;opacity:0;animation:fup .9s .95s ease forwards}
+.hscroll{position:absolute;right:4rem;bottom:2.5rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.54rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.3);animation:bob 2.5s 2s infinite}
+.hscroll::after{content:'';width:1px;height:42px;background:linear-gradient(to bottom,var(--cobre),transparent)}
+
+@keyframes fup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* BTNS */
+.bd{display:inline-block;padding:.82rem 2rem;background:white;color:var(--carbon);text-decoration:none;font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s}
+.bd:hover{background:var(--vino);color:white}
+.bo{display:inline-block;padding:.82rem 2rem;background:transparent;color:rgba(255,255,255,.7);text-decoration:none;font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.3);transition:all .2s}
+.bo:hover{border-color:white;color:white}
+.bdk{display:inline-block;padding:.82rem 2rem;background:var(--carbon);color:var(--blanco);text-decoration:none;font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
+.bdk:hover{background:var(--vino)}
+.bou{display:inline-block;padding:.82rem 2rem;background:transparent;color:var(--carbon);text-decoration:none;font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--carbon);transition:all .2s}
+.bou:hover{background:var(--carbon);color:white}
+.bsage{display:inline-block;padding:.75rem 1.6rem;background:var(--sage);color:white;text-decoration:none;font-size:.73rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:background .2s;margin-top:1rem}
+.bsage:hover{background:var(--sage-l)}
+.bwaw{display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 1.8rem;background:white;color:var(--vino);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:all .2s}
+.bwaw:hover{background:var(--papel)}
+
+/* STATS */
+.sband{background:var(--carbon);display:grid;grid-template-columns:repeat(4,1fr)}
+.sb{padding:2.4rem 2rem;border-right:1px solid rgba(255,255,255,.06);text-align:center}
+.sb:last-child{border-right:none}
+.sb .sn{font-family:'DM Serif Display',serif;font-size:2.3rem;color:white;line-height:1;display:block}
+.sb .sl{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:.4rem;display:block}
+
+/* BODEGA */
+#bodega{padding:9rem 6rem;background:var(--blanco)}
+.bwrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.btag{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.btag::before{content:'';width:18px;height:1px;background:var(--sage);display:inline-block}
+.bh{font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.1;color:var(--carbon);margin-bottom:1.6rem}
+.bh em{font-style:italic;color:var(--vino)}
+.bp{font-size:.94rem;line-height:1.85;color:var(--gris);font-weight:300;margin-bottom:1rem}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--arena);margin-top:2rem}
+.pcell{background:var(--blanco);padding:1.3rem}
+.pcell .py{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--vino);line-height:1}
+.pcell .pd{font-size:.7rem;color:var(--gris);line-height:1.4;margin-top:.18rem}
+
+.bimg-wrap{position:relative;overflow:hidden;aspect-ratio:3/4}
+.bimg-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;display:block}
+.bimg-wrap:hover img{transform:scale(1.04)}
+.bimg-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(125,31,46,.5) 0%,transparent 55%)}
+.bimg-caption{position:absolute;bottom:2rem;left:2rem;right:2rem;z-index:1;font-family:'Libre Baskerville',serif;font-style:italic;font-size:.96rem;color:white;line-height:1.5}
+.baccent{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--vino),var(--cobre),var(--sage));z-index:2}
+
+/* PARALLAX */
+.par-section{position:relative;height:460px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.par-bg{position:absolute;inset:-80px 0;background:url('https://images.unsplash.com/photo-1560493676-04071c5f467b?w=1900&q=80&fit=crop') center/cover no-repeat;background-attachment:fixed}
+.par-ov{position:absolute;inset:0;background:rgba(14,8,4,.6)}
+.par-c{position:relative;z-index:1;text-align:center;padding:2rem}
+.par-c h2{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(1.8rem,4vw,3.2rem);color:white;line-height:1.35;max-width:720px}
+.par-c p{font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:1rem}
+
+/* HISTORIA */
+#historia{padding:9rem 6rem;background:var(--papel)}
+.hwrap{max-width:1100px;margin:0 auto}
+.slabel{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--vino);font-weight:500;display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.slabel::before{content:'';width:18px;height:1px;background:var(--vino);display:inline-block}
+.sh{font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,3.3vw,2.9rem);color:var(--carbon);margin-bottom:4rem;line-height:1.1}
+.sh em{font-style:italic;color:var(--vino)}
+.tlg{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative}
+.tlg::before{content:'';position:absolute;top:19px;left:20px;right:20px;height:1px;background:linear-gradient(to right,var(--vino),var(--cobre),var(--sage))}
+.tls{}
+.tldot{width:38px;height:38px;border-radius:50%;background:var(--papel);border:2px solid var(--vino);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;position:relative;z-index:1}
+.tlyr{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--vino)}
+.tlt{font-size:.8rem;font-weight:500;color:var(--carbon);margin:.2rem 0 .35rem;line-height:1.3}
+.tlp{font-size:.78rem;line-height:1.65;color:var(--gris);font-weight:300}
+
+/* GALERÍA */
+#galeria{background:var(--carbon);padding:7rem 4rem}
+.gal-hdr{text-align:center;margin-bottom:3rem}
+.gal-hdr h2{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);color:white}
+.gal-hdr h2 em{font-style:italic;color:rgba(255,255,255,.35)}
+.gal-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:230px 230px;gap:5px}
+.gi{overflow:hidden;position:relative;cursor:pointer}
+.gi:first-child{grid-row:1/3}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s ease;filter:brightness(.82) saturate(.88)}
+.gi:hover img{transform:scale(1.06);filter:brightness(.98) saturate(1.1)}
+.gi::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(125,31,46,.45) 0%,transparent 55%);opacity:0;transition:opacity .4s}
+.gi:hover::after{opacity:1}
+.gi-lbl{position:absolute;bottom:1rem;left:1.2rem;z-index:1;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);opacity:0;transition:opacity .35s;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.gi:hover .gi-lbl{opacity:1;transform:translateY(0)}
+
+/* VISITA */
+#visita{padding:9rem 6rem;background:var(--blanco)}
+.vwrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.vsi{display:flex;gap:1.4rem;align-items:flex-start;padding:1.3rem 0;border-bottom:1px solid var(--arena)}
+.vsn{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--arena);line-height:1;flex-shrink:0;width:2.4rem;text-align:right}
+.vsh h4{font-size:.85rem;font-weight:500;color:var(--carbon);margin-bottom:.2rem}
+.vsh p{font-size:.8rem;color:var(--gris);line-height:1.5;font-weight:300}
+.vimg-wrap{position:relative;overflow:hidden}
+.vimg-wrap img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .7s ease;display:block}
+.vimg-wrap:hover img{transform:scale(1.04)}
+.vinfo{background:var(--carbon);padding:2rem}
+.vinfo h4{font-family:'DM Serif Display',serif;font-size:1.1rem;color:white;margin-bottom:.5rem}
+.vinfo p{font-size:.84rem;color:rgba(255,255,255,.45);line-height:1.6;font-weight:300}
+.vaccent{height:3px;background:linear-gradient(to right,var(--vino),var(--cobre))}
+
+/* CATÁLOGO */
+#catalogo{padding:9rem 6rem;background:var(--papel)}
+.cwrap{max-width:1200px;margin:0 auto}
+.chdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.chdr h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,3.2vw,2.7rem);color:var(--carbon);line-height:1.1}
+.chdr h2 em{font-style:italic;color:var(--vino)}
+.ftabs{display:flex;gap:.3rem;flex-wrap:wrap}
+.ft{padding:.44rem 1.1rem;background:transparent;border:1px solid var(--arena);color:var(--gris);font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.ft.active,.ft:hover{background:var(--carbon);border-color:var(--carbon);color:white}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--arena)}
+.vc{background:var(--blanco);transition:all .35s;cursor:pointer;overflow:hidden;position:relative}
+.vc:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1);z-index:2}
+.vctop{padding:1.6rem 1.6rem .7rem;display:flex;justify-content:space-between;align-items:flex-start}
+.vctop.tinto{border-top:3px solid var(--vino)}
+.vctop.blanco{border-top:3px solid var(--cobre)}
+.vctop.rosado{border-top:3px solid #c97b8a}
+.vctop.singani{border-top:3px solid #5a7a8a}
+.vtipo{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gris)}
+.vbadge{font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .55rem;font-weight:500}
+.bt{background:#fdf0f0;color:var(--vino)}
+.bb{background:#fdf9ec;color:var(--cobre)}
+.br{background:#fdf0f4;color:#c97b8a}
+.bs{background:#f0f4f8;color:#5a7a8a}
+
+/* Card imagen real */
+.vcard-photo{width:100%;height:160px;overflow:hidden;position:relative}
+.vcard-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;filter:brightness(.88) saturate(.9)}
+.vc:hover .vcard-photo img{transform:scale(1.06);filter:brightness(.95) saturate(1)}
+.vcard-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--blanco) 0%,transparent 55%)}
+
+.vbody{padding:.8rem 1.6rem 1.6rem}
+.vnm{font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--carbon);margin-bottom:.15rem}
+.vvar{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.78rem;color:var(--gris);margin-bottom:.8rem}
+.vrul{width:100%;height:1px;background:var(--arena);margin:.8rem 0}
+.vdesc{font-size:.82rem;line-height:1.65;color:var(--gris);font-weight:300;margin-bottom:.7rem}
+.varoma{font-size:.78rem;color:var(--gris);font-style:italic;line-height:1.55;font-family:'Libre Baskerville',serif}
+.vmeta{display:flex;gap:1.4rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--arena)}
+.vml{font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);display:block}
+.vmv{font-size:.8rem;color:var(--carbon);font-weight:500;display:block}
+.vvista{font-size:.74rem;color:var(--gris);font-style:italic;margin-top:.7rem;padding:.65rem;background:var(--papel);font-family:'Libre Baskerville',serif}
+
+.cta-bar{background:var(--carbon);padding:3rem;text-align:center;margin-top:1.5px}
+.cta-bar h3{font-family:'DM Serif Display',serif;font-size:1.7rem;color:white;margin-bottom:.6rem}
+.cta-bar p{font-size:.85rem;color:rgba(255,255,255,.4);margin-bottom:1.4rem}
+
+/* CONTACTO */
+#contacto{display:grid;grid-template-columns:1fr 1fr}
+.cl{background:var(--vino);padding:5rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.cl::before{content:'';position:absolute;top:-100px;right:-100px;width:350px;height:350px;border-radius:50%;background:rgba(255,255,255,.04)}
+.cl h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,2.8vw,2.7rem);color:white;margin-bottom:.8rem;line-height:1.1;position:relative}
+.cl h2 em{font-style:italic}
+.cl p{font-size:.93rem;color:rgba(255,255,255,.6);line-height:1.8;font-weight:300;margin-bottom:2rem;position:relative}
+.cr{background:var(--papel);padding:5rem;display:flex;flex-direction:column;gap:2rem}
+.cc{display:flex;gap:1.4rem;align-items:flex-start;padding-bottom:1.8rem;border-bottom:1px solid var(--arena)}
+.cc:last-child{border-bottom:none;padding-bottom:0}
+.cico{width:42px;height:42px;border-radius:50%;background:var(--arena);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--vino)}
+.ctxt h4{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--carbon);margin-bottom:.25rem}
+.ctxt p{font-size:.88rem;color:var(--gris);line-height:1.5;font-weight:300}
+.ctxt a{color:var(--vino);text-decoration:none}
+
+/* FOOTER */
+footer{background:var(--carbon);padding:2.5rem 5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.flogo{font-family:'DM Serif Display',serif;font-size:1.2rem;color:white}
+.flogo span{font-style:italic;color:rgba(255,255,255,.3);font-size:.8rem;display:block}
+.fcopy{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25)}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-24px);transition:opacity .65s ease,transform .65s ease}
+.reveal-left.on{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal-right.on{opacity:1;transform:translateX(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:0 2rem}
+  #bodega,#historia,#visita,#catalogo,#galeria{padding:5rem 2rem}
+  .bwrap,.vwrap{grid-template-columns:1fr;gap:3rem}
+  .tlg{grid-template-columns:1fr 1fr}
+  .tlg::before{display:none}
+  .vg{grid-template-columns:1fr}
+  .sband{grid-template-columns:1fr 1fr}
+  #contacto{grid-template-columns:1fr}
+  .cl,.cr{padding:3rem 2rem}
+  footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}
+  .hc{padding:0 2rem 5rem}
+  .chdr{flex-direction:column;align-items:flex-start}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gi:first-child{grid-row:auto}
+  nav ul{display:none}
+  nav ul.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(250,248,243,.98);padding:1.2rem 2rem;gap:1rem;border-bottom:1px solid var(--arena)}
+  .menu-toggle{display:flex}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<nav id="nav">
+  <div class="nav-logo">
+    <span class="nl-sup">Vinos y Singanis</span>
+    <span class="nl-main">Casa Romerillo</span>
+    <span class="nl-sub">Vinos artesanales · Valle de la Concepción</span>
+  </div>
+  <ul id="nmenu">
+    <li><a href="#inicio"   onclick="ir('inicio')">Inicio</a></li>
+    <li><a href="#bodega"   onclick="ir('bodega')">La Bodega</a></li>
+    <li><a href="#historia" onclick="ir('historia')">Historia</a></li>
+    <li><a href="#galeria"  onclick="ir('galeria')">Galería</a></li>
+    <li><a href="#catalogo" onclick="ir('catalogo')">Catálogo</a></li>
+    <li><a href="#contacto" onclick="ir('contacto')" class="nbtn">Contacto</a></li>
+  </ul>
+  <button class="menu-toggle" onclick="document.getElementById('nmenu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hbg" id="hbg"></div>
+  <div class="hov"></div>
+  <div class="hc">
+    <span class="htag">Bodega Familiar · Uriondo, Tarija · Bolivia</span>
+    <div class="ht">
+      <span class="ts">Vinos y Singanis</span>
+      <span class="tb">Casa</span>
+      <span class="ti">Romerillo</span>
+      <span class="tx">Vinos artesanales de altura — Valle de la Concepción</span>
+    </div>
+    <div class="hrul"></div>
+    <p class="hdesc">Más de 25 años cultivando la vid a 2.300 metros sobre el nivel del mar. El suelo, el sol y el viento del Valle tarijeño se convierten en cada copa.</p>
+    <div class="hcta">
+      <a href="#catalogo" onclick="ir('catalogo')" class="bd">Ver Catálogo</a>
+      <a href="#bodega"   onclick="ir('bodega')"   class="bo">Conocer la Bodega</a>
+    </div>
+  </div>
+  <div class="hscroll">Descubrir</div>
+</section>
+
+<!-- STATS -->
+<div class="sband">
+  <div class="sb"><span class="sn">25+</span><span class="sl">Años de tradición</span></div>
+  <div class="sb"><span class="sn">2300</span><span class="sl">msnm · Vinos de altura</span></div>
+  <div class="sb"><span class="sn">6</span><span class="sl">Variedades únicas</span></div>
+  <div class="sb"><span class="sn">4</span><span class="sl">Premios nacionales</span></div>
+</div>
+
+<!-- BODEGA -->
+<section id="bodega">
+  <div class="bwrap">
+    <div class="reveal-left">
+      <div class="btag">Nuestra historia</div>
+      <h2 class="bh">Bodega familiar<br><em>Casa Romerillo</em></h2>
+      <p class="bp">Casa Romerillo es una bodega familiar fundada por <strong>Alberto Fernández</strong> y su familia en el municipio de Uriondo. Desde hace más de 25 años producen vinos artesanales y singanis en uno de los valles vitivinícolas más singulares de Bolivia.</p>
+      <p class="bp">Sus viñedos crecen a 2.300 metros sobre el nivel del mar, en suelos de origen aluvial. La amplitud térmica extrema del Valle — días cálidos y noches frescas — permite que las uvas desarrollen una acidez natural y una concentración de aromas inigualables.</p>
+      <div class="pgrid">
+        <div class="pcell"><div class="py">2018</div><div class="pd">Mejor Tannat · Vendimia Chapaca</div></div>
+        <div class="pcell"><div class="py">2020</div><div class="pd">Medalla de Plata · Concurso Nacional</div></div>
+        <div class="pcell"><div class="py">2022</div><div class="pd">Mejor Singani · Valle Concepción</div></div>
+        <div class="pcell"><div class="py">2024</div><div class="pd">Medalla de Oro · Feria del Vino</div></div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="bimg-wrap">
+        <img src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=900&q=85&fit=crop" alt="Viñedos tarijeños" loading="lazy">
+        <div class="bimg-caption">"El terroir del Valle de la Concepción — suelo, sol y altitud — hace el resto."</div>
+        <div class="baccent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX CITA -->
+<div class="par-section">
+  <div class="par-bg"></div>
+  <div class="par-ov"></div>
+  <div class="par-c reveal">
+    <h2>"Donde la tierra, el sol andino y la tradición tarijeña se convierten en cada sorbo de vino."</h2>
+    <p>Casa Romerillo · Uriondo, Valle de la Concepción · Tarija, Bolivia</p>
+  </div>
+</div>
+
+<!-- HISTORIA -->
+<section id="historia">
+  <div class="hwrap">
+    <div class="slabel">Raíces y legado</div>
+    <h2 class="sh reveal">Historia de <em>Casa Romerillo</em></h2>
+    <div class="tlg">
+      <div class="tls reveal">
+        <div class="tldot"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--vino)" stroke-width="2"><path d="M12 22V12M12 12C12 7 7 3 2 3c0 5 4 9 10 9zM12 12c0-5 5-9 10-9-1 5-5 9-10 9z"/></svg></div>
+        <div class="tlyr">1999</div><div class="tlt">Las primeras vides</div>
+        <p class="tlp">Alberto Fernández planta las primeras cepas en Uriondo. El desafío: producir vinos de calidad en la altura del Valle tarijeño.</p>
+      </div>
+      <div class="tls reveal" style="transition-delay:.1s">
+        <div class="tldot"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="var(--vino)"><circle cx="8" cy="9" r="2.2"/><circle cx="12" cy="7" r="2.2"/><circle cx="16" cy="9" r="2.2"/><circle cx="10" cy="13" r="2.2"/><circle cx="14" cy="13" r="2.2"/><circle cx="12" cy="17" r="2.2"/></svg></div>
+        <div class="tlyr">2008</div><div class="tlt">Primera cosecha comercial</div>
+        <p class="tlp">Casa Romerillo lanza su primer Tannat y un Singani artesanal que rápidamente conquistan el paladar tarijeño.</p>
+      </div>
+      <div class="tls reveal" style="transition-delay:.2s">
+        <div class="tldot"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--vino)" stroke-width="2"><circle cx="12" cy="15" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+        <div class="tlyr">2018–22</div><div class="tlt">Reconocimientos</div>
+        <p class="tlp">Cuatro premios en vendimias y concursos nacionales consolidan a Casa Romerillo como referente tarijeño.</p>
+      </div>
+      <div class="tls reveal" style="transition-delay:.3s">
+        <div class="tldot"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--vino)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="tlyr">Hoy</div><div class="tlt">Turismo y envíos</div>
+        <p class="tlp">Reciben visitantes de Bolivia y Argentina. Envíos departamentales y nacionales. Una experiencia completa en el Valle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="gal-hdr reveal">
+    <h2>El Valle y <em>sus viñedos</em></h2>
+  </div>
+  <div class="gal-grid">
+    <div class="gi reveal">
+      <img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=900&q=82&fit=crop" alt="Uvas en viñedo" loading="lazy">
+      <span class="gi-lbl">Cosecha de uvas · Valle de la Concepción</span>
+    </div>
+    <div class="gi reveal" style="transition-delay:.1s">
+      <img src="https://images.unsplash.com/photo-1568213214202-b2f1ff97bbf3?w=700&q=82&fit=crop" alt="Barricas de vino" loading="lazy">
+      <span class="gi-lbl">Barricas de roble · Bodega Casa Romerillo</span>
+    </div>
+    <div class="gi reveal" style="transition-delay:.15s">
+      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=700&q=82&fit=crop" alt="Copa de vino" loading="lazy">
+      <span class="gi-lbl">Degustación · Tarija, Bolivia</span>
+    </div>
+    <div class="gi reveal" style="transition-delay:.2s">
+      <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=700&q=82&fit=crop" alt="Vinos en mesa" loading="lazy">
+      <span class="gi-lbl">Selección · Casa Romerillo</span>
+    </div>
+    <div class="gi reveal" style="transition-delay:.25s">
+      <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=82&fit=crop" alt="Botella de vino" loading="lazy">
+      <span class="gi-lbl">Vinos artesanales de altura</span>
+    </div>
+  </div>
+</section>
+
+<!-- VISITA -->
+<section id="visita">
+  <div class="vwrap" style="max-width:1200px;margin:0 auto">
+    <div class="reveal-left">
+      <div class="slabel">Experiencias únicas</div>
+      <h2 class="sh" style="margin-bottom:2rem;">Visita<br><em>Casa Romerillo</em></h2>
+      <div>
+        <div class="vsi"><div class="vsn">1</div><div class="vsh"><h4>Recorrido por el Viñedo</h4><p>Caminá entre las cepas y conocé el proceso artesanal de cultivo a 2.300 msnm.</p></div></div>
+        <div class="vsi"><div class="vsn">2</div><div class="vsh"><h4>Degustación y Maridaje</h4><p>Probá nuestros vinos y singanis con maridajes al aire libre con vista al Valle.</p></div></div>
+        <div class="vsi"><div class="vsn">3</div><div class="vsh"><h4>Cosecha en Vendimia</h4><p>Viví la experiencia de cosechar uvas durante la temporada de vendimia.</p></div></div>
+        <div class="vsi"><div class="vsn">4</div><div class="vsh"><h4>Destilación de Singani</h4><p>Conocé el proceso de destilación del singani boliviano en alambique de cobre.</p></div></div>
+        <div class="vsi"><div class="vsn">5</div><div class="vsh"><h4>Espacio Privado</h4><p>Reservá nuestro quincho para un asado familiar rodeado de viñedos y montañas.</p></div></div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="vimg-wrap">
+        <img src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=900&q=82&fit=crop&crop=bottom" alt="Viñedos Valle de la Concepción" loading="lazy">
+      </div>
+      <div class="vaccent"></div>
+      <div class="vinfo">
+        <h4>📍 Municipio de Uriondo · Valle de la Concepción · Tarija</h4>
+        <p>A 30 km de la ciudad de Tarija por la ruta hacia Bermejo. Envíos a nivel departamental y nacional.</p>
+        <a href="https://wa.me/59170000000" target="_blank" class="bsage" style="display:inline-flex;align-items:center;gap:.6rem;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Reservar visita
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="cwrap">
+    <div class="chdr">
+      <h2 class="reveal">Nuestra <em>Selección</em></h2>
+      <div class="ftabs reveal">
+        <button class="ft active" onclick="filtrar('todos',this)">Todos</button>
+        <button class="ft" onclick="filtrar('tinto',this)">Tintos</button>
+        <button class="ft" onclick="filtrar('blanco',this)">Blancos</button>
+        <button class="ft" onclick="filtrar('rosado',this)">Rosado</button>
+        <button class="ft" onclick="filtrar('singani',this)">Singani</button>
+      </div>
+    </div>
+
+    <div class="vg" id="vinos-grid">
+
+      <div class="vc reveal" data-tipo="tinto">
+        <div class="vctop tinto"><div class="vtipo">Vino Tinto Varietal</div><div class="vbadge bt">Tinto</div></div>
+        <div class="vcard-photo">
+          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80&fit=crop&crop=center" alt="Tannat" loading="lazy">
+        </div>
+        <div class="vbody">
+          <div class="vnm">Tannat</div><div class="vvar">100% Uva Tannat · Cosecha 2022</div>
+          <div class="vrul"></div>
+          <p class="vdesc">Estructura tánica imponente suavizada por la altitud. Perfecto para carnes rojas, estofados y quesos curados. Rico en polifenoles naturales.</p>
+          <p class="varoma">Ciruela negra, mora, cuero y especias. Fondo mineral tarijeño.</p>
+          <div class="vmeta"><div><span class="vml">Origen</span><span class="vmv">Uriondo</span></div><div><span class="vml">Variedad</span><span class="vmv">Tannat</span></div></div>
+          <div class="vvista">Rojo granate profundo con reflejos violáceos.</div>
+        </div>
+      </div>
+
+      <div class="vc reveal" data-tipo="tinto" style="transition-delay:.08s">
+        <div class="vctop tinto"><div class="vtipo">Vino Tinto Reserva</div><div class="vbadge bt">Tinto</div></div>
+        <div class="vcard-photo">
+          <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=600&q=80&fit=crop&crop=center" alt="Cabernet" loading="lazy">
+        </div>
+        <div class="vbody">
+          <div class="vnm">Cabernet</div><div class="vvar">Cabernet Sauvignon · Vinos de Altura</div>
+          <div class="vrul"></div>
+          <p class="vdesc">El clásico internacional con terroir tarijeño. Taninos integrados y acidez refrescante de la altitud. Elegante y de larga guarda.</p>
+          <p class="varoma">Grosella negra, casis, cedro. Con crianza: vainilla y chocolate amargo.</p>
+          <div class="vmeta"><div><span class="vml">Origen</span><span class="vmv">Uriondo</span></div><div><span class="vml">Variedad</span><span class="vmv">Cabernet Sauvignon</span></div></div>
+          <div class="vvista">Rojo rubí intenso con bordes granate propios de su crianza.</div>
+        </div>
+      </div>
+
+      <div class="vc reveal" data-tipo="rosado" style="transition-delay:.16s">
+        <div class="vctop rosado"><div class="vtipo">Vino Rosado</div><div class="vbadge br">Rosado</div></div>
+        <div class="vcard-photo">
+          <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&q=80&fit=crop&crop=top" alt="Rosado" loading="lazy">
+        </div>
+        <div class="vbody">
+          <div class="vnm">La Rosada</div><div class="vvar">Malbec Rosado · Cosecha 2023</div>
+          <div class="vrul"></div>
+          <p class="vdesc">Fresco, ligero y versátil. El sol del Valle le da una fruta generosa. Ideal para aperitivo, ensaladas, pastas ligeras y mariscos.</p>
+          <p class="varoma">Fresa, frambuesa, sandía y pétalos de rosa. Fresco y redondo en boca.</p>
+          <div class="vmeta"><div><span class="vml">Origen</span><span class="vmv">Uriondo</span></div><div><span class="vml">Variedad</span><span class="vmv">Malbec</span></div></div>
+          <div class="vvista">Rosa salmón vivo y brillante con reflejos cobrizos.</div>
+        </div>
+      </div>
+
+      <div class="vc reveal" data-tipo="blanco" style="transition-delay:.08s">
+        <div class="vctop blanco"><div class="vtipo">Vino Blanco Varietal</div><div class="vbadge bb">Blanco</div></div>
+        <div class="vcard-photo">
+          <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600&q=80&fit=crop&crop=center" alt="Moscatel" loading="lazy">
+        </div>
+        <div class="vbody">
+          <div class="vnm">Moscatel</div><div class="vvar">Moscatel de Alejandría · Cosecha 2023</div>
+          <div class="vrul"></div>
+          <p class="vdesc">Blanco aromático con vivacidad floral. Cultivado en las laderas soleadas de Uriondo. Marida con mariscos, quesos frescos y platos ligeros.</p>
+          <p class="varoma">Jazmín, rosa, mango y durazno. Fresco y persistente en boca con acidez natural.</p>
+          <div class="vmeta"><div><span class="vml">Origen</span><span class="vmv">Uriondo</span></div><div><span class="vml">Variedad</span><span class="vmv">Moscatel</span></div></div>
+          <div class="vvista">Amarillo dorado brillante con reflejos verdosos.</div>
+        </div>
+      </div>
+
+      <div class="vc reveal" data-tipo="singani" style="transition-delay:.16s">
+        <div class="vctop singani"><div class="vtipo">Singani · D.O. Controlada</div><div class="vbadge bs">Singani</div></div>
+        <div class="vcard-photo">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80&fit=crop&crop=center" alt="Singani" loading="lazy">
+        </div>
+        <div class="vbody">
+          <div class="vnm">Singani</div><div class="vvar">100% Moscatel de Alejandría · D.O.</div>
+          <div class="vrul"></div>
+          <p class="vdesc">Bebida espirituosa boliviana de denominación de origen controlada. Destilado en alambique de cobre, preservando los aromas únicos del Moscatel.</p>
+          <p class="varoma">Flores blancas, cítricos, uva fresca. La fragancia del Moscatel amplificada.</p>
+          <div class="vmeta"><div><span class="vml">Origen</span><span class="vmv">Uriondo</span></div><div><span class="vml">Variedad</span><span class="vmv">Moscatel</span></div></div>
+          <div class="vvista">Cristalino, transparente y brillante. Pureza en cada copa.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cta-bar reveal">
+      <h3>¿Querés hacer tu pedido?</h3>
+      <p>Envíos a nivel departamental y nacional · Respuesta inmediata por WhatsApp</p>
+      <a href="https://wa.me/59170000000" target="_blank" class="bdk" style="display:inline-flex;align-items:center;gap:.7rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="cl">
+    <div class="slabel" style="color:rgba(255,255,255,.4)"><span style="width:18px;height:1px;background:rgba(255,255,255,.35);display:inline-block"></span>Hablemos</div>
+    <h2>¿Listo para descubrir<br><em>nuestros vinos?</em></h2>
+    <p>Escribinos por WhatsApp para hacer tu pedido, reservar una visita o consultar sobre nuestros productos. Te respondemos al instante.</p>
+    <a href="https://wa.me/59170000000" target="_blank" class="bwaw">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Escribir por WhatsApp
+    </a>
+  </div>
+  <div class="cr">
+    <div class="cc">
+      <div class="cico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg></div>
+      <div class="ctxt"><h4>WhatsApp</h4><p><a href="https://wa.me/59170000000">+591 7X XXX XXX</a></p></div>
+    </div>
+    <div class="cc">
+      <div class="cico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="ctxt"><h4>Ubicación</h4><p>Municipio de Uriondo<br>Valle de la Concepción<br>Tarija, Bolivia</p></div>
+    </div>
+    <div class="cc">
+      <div class="cico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+      <div class="ctxt"><h4>Redes Sociales</h4><p>Casa Romerillo<br>Facebook · Instagram</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">Casa Romerillo<span>Vinos y Singanis · Valle de la Concepción, Tarija</span></div>
+  <div class="fcopy">© 2025 Casa Romerillo · Familia Fernández · Uriondo, Tarija, Bolivia</div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+const bar = document.getElementById('bar');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  bar.style.width = pct + '%';
+  nav.classList.toggle('up', window.scrollY > 40);
+});
+
+// Hero imagen ken burns
+window.addEventListener('load', () => {
+  document.getElementById('hbg').classList.add('in');
+});
+
+// Navegación
+function ir(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const h = document.getElementById('nav').offsetHeight || 60;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - h, behavior: 'smooth' });
+  document.getElementById('nmenu').classList.remove('open');
+}
+
+// Filtro catálogo
+function filtrar(tipo, btn) {
+  document.querySelectorAll('.ft').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.vc').forEach(c => {
+    c.style.display = (tipo === 'todos' || c.dataset.tipo === tipo) ? 'block' : 'none';
+  });
+}
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('on');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
